@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mems-accelerometer-validation"
+version = "1.0.0"
+description = "Amplitude error, phase lag and usable frequency range of a low-cost accelerometer against a reference"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Modesta Gitonga" }]
+keywords = ["mems", "accelerometer", "sensor-validation", "calibration", "frequency-response", "measurement", "python"]
+dependencies = ["numpy>=1.24", "scipy>=1.11"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4", "matplotlib>=3.8"]
+
+[project.urls]
+Repository = "https://github.com/dr-modestagitonga/mems-accelerometer-validation"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = ["mems_validation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905"]
